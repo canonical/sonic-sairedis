@@ -63,6 +63,15 @@ jobs:
     options:  "--privileged"
 
   steps:
+  # Free unused SDKs on the hosted agent, not inside the sonic-slave container.
+  - ${{ if eq(parameters.pool, 'default') }}:
+    - script: |
+        set -ex
+        df -h /
+        sudo rm -rf /usr/local/lib/android /opt/ghc /usr/local/.ghcup
+        df -h /
+      target: host
+      displayName: 'Free disk space on the agent'
   - checkout: self
     clean: true
     submodules: true
@@ -194,7 +203,7 @@ jobs:
       pipeline: sonic-net.sonic-platform-vpp
       artifact: vpp-${{ parameters.debian_version }}
       runVersion: 'latestFromBranch'
-      runBranch: 'refs/heads/master'
+      runBranch: 'refs/heads/$(BUILD_BRANCH)'
       allowPartiallySucceededBuilds: true
       path: $(Build.ArtifactStagingDirectory)/download
     displayName: "Download sonic platform-vpp deb packages"

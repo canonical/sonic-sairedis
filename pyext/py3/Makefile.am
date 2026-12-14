@@ -11,7 +11,11 @@ BUILT_SOURCES = pysairedis_wrap.cpp
 _pysairedis_la_SOURCES = pysairedis_wrap.cpp $(SOURCES)
 _pysairedis_la_CXXFLAGS = $(PYTHON3_CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS_COMMON) \
 						  -Wno-cast-align -Wno-cast-qual -Wno-shadow -Wno-redundant-decls \
+<<<<<<< HEAD
 						  -Wno-error=conversion -Wno-error=disabled-optimization
+=======
+						  -Wno-error=disabled-optimization
+>>>>>>> 33b5a3026d01fc3e1bb82e3a629673d130796140
 
 _pysairedis_la_LDFLAGS = -module \
 		-lhiredis -lswsscommon -lpthread \
